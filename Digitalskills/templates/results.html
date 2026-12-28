@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نتائجي - المهارات الرقمية</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>📊 نتائجي</h1>
+    <p>تابع أداءك في اختبارات المهارات الرقمية</p>
+
+    <div>
+        <h2>عدد الاختبارات: <span id="count">0</span></h2>
+        <h2>متوسط الدرجات: <span id="average">0</span>%</h2>
+        <h2>أفضل نتيجة: <span id="best">0</span>%</h2>
+    </div>
+
+    <h2>سجل الاختبارات</h2>
+    <div id="history"></div>
+
+    <button onclick="location.href='/'">العودة للرئيسية</button>
+
+    <script>
+        const results = JSON.parse(localStorage.getItem("quizResults") || "[]");
+
+        document.getElementById("count").textContent = results.length;
+
+        if (results.length > 0) {
+            const average = results.reduce((sum, r) => sum + r.score, 0) / results.length;
+
+            document.getElementById("average").textContent = Math.round(average);
+            document.getElementById("best").textContent =
+                Math.max(...results.map(r => r.score));
+
+            document.getElementById("history").innerHTML = results.map((r, i) =>
+                `<p>الاختبار ${i + 1} — ${r.score}% — ${r.date}</p>`
+            ).join("");
+        } else {
+            document.getElementById("history").textContent =
+                "لا توجد نتائج حتى الآن. ابدأ أول اختبار!";
+        }
+    </script>
+
+</body>
+</html>
